@@ -1,0 +1,77 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Users List</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding:24px; background:#f7f9fc; }
+    .top { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
+    table { width:100%; border-collapse:collapse; background:white; border-radius:8px; overflow:hidden; box-shadow:0 6px 18px rgba(0,0,0,0.04); }
+    th, td { padding:12px 16px; text-align:left; border-bottom:1px solid #f0f0f0; }
+    th { background:#eef3fb; font-weight:700; }
+    tr:hover td { background:#fbfdff; }
+    a.button { padding:8px 12px; background:#2b6cb0; color:white; border-radius:6px; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <h1 style="margin:0;">All Users</h1>
+    <div>
+      Logged in as <strong>{{ current_user }}</strong>
+      <a href="{% url 'registration:logout_html' %}" class="button" style="margin-left:10px;">Logout</a>
+    </div>
+  </div>
+
+  <div style="margin-bottom: 12px;">
+  <a href="{% url 'registration:user_create_html' %}" class="button">Add New User</a>
+</div>
+
+
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Profile</th>
+        <th>First name</th>
+        <th>Last name</th>
+        <th>Email</th>
+        <th>Gender</th>
+        <th>Date registered</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for u in users %}
+      <tr>
+            <td>{{ forloop.counter }}</td>
+                <td>
+                  {% if u.profile_picture %}
+                    <img src="{{ u.profile_picture.url }}" 
+                        alt="Profile Picture" 
+                        width="60" height="60"
+                        style="object-fit: cover; border-radius: 5px;">
+                  {% else %}
+                    No image
+                  {% endif %}
+                </td>
+
+    
+        <td>{{ u.first_name }}</td>
+        <td>{{ u.last_name }}</td>
+        <td>{{ u.email }}</td>
+        <td>{{ u.gender|default:"N/A" }}</td>
+        <td>{{ u.date_registered|date:"Y-m-d H:i" }}</td>
+
+        <td>
+          <a href="{% url 'registration:user_update_html' u.id %}">Edit</a> |
+          <a href="{% url 'registration:user_delete_html' u.id %}">Delete</a>
+        </td>
+
+      </tr>
+      {% empty %}
+      <tr><td colspan="6">No users yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>
